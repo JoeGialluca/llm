@@ -1,6 +1,11 @@
 import re
 class SimpleTokenizerV1:
+    # Depends on an already created vocabulary
+    # Create two dictionaries:
+    # One indexed by a string (str_to_int)
+    # One indexed by integer (int_to_str)
     def __init__(self,vocab):
+        # Assign vocab to str_to_inst
         self.str_to_int = vocab
         self.int_to_str = {i:s for s,i in vocab.items()}
 

@@ -1,10 +1,16 @@
+import tiktoken
 
 def main():
     print("Hello World!!")
-    tokenizer: with open("data/the-verdict.txt", "r", encoding="utf-8") as f:
-    raw_text = f.read()
+    tokenizer = tiktoken.get_encoding("gpt2")
+    text = (
+    "Akwirw ier"
+    )
+    integers = tokenizer.encode(text, allowed_special={"<|endoftext|>"})
+    print(integers)
 
-enc_text = tokenizer.encode(raw_text)
+    strings = tokenizer.decode(integers)
+    print(strings)
 
 if __name__ == "__main__":
     main()
